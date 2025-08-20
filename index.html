@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zaika Bistro | Authentic Indian Dining</title>
+  <meta name="description" content="Zaika Bistro - Authentic Indian Dining. Fresh ingredients, chef-crafted recipes, dine-in, takeaway & delivery. Book a table online."/>
+  <meta name="theme-color" content="#0f0f0f"/>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer"/>
+
+  <!-- OG Image -->
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop"/>
+
+  <style>
+    :root{
+      --brand:#c0392b;
+      --brand-2:#f39c12;
+      --bg:#0f0f0f;
+      --card:#151515;
+      --text:#f1f1f1;
+      --muted:#b6b6b6;
+      --border:#262626;
+      --success:#2ecc71;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+      --radius:14px;
+      --max:1200px;
+      --navH:66px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;scroll-behavior:smooth}
+    img{max-width:100%;display:block;border-radius:12px}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:999px;padding:12px 18px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer;box-shadow:var(--shadow);transition:.2s}
+    .btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+    .btn.alt{background:#222;border:1px solid var(--border)}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;background:rgba(243,156,18,.15);color:var(--brand-2);border:1px solid rgba(243,156,18,.25)}
+    .section{padding:80px 0}
+    .title{font-family:"Playfair Display",serif;font-size:42px;margin:0 0 10px}
+    .subtitle{color:var(--muted);margin:0 0 24px}
+    .grid{display:grid;gap:24px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .pill{border:1px solid var(--border);background:#131313;border-radius:999px;padding:8px 14px;color:var(--muted);font-size:14px}
+
+    /* Header topbar */
+    .topbar{background:#111;border-bottom:1px solid var(--border);font-size:14px;color:var(--muted)}
+    .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+    .social a{margin-left:14px;color:var(--muted)}
+    .social a:hover{color:#fff}
+
+    /* Navbar - solid + sticky for mobile visibility */
+    .nav{position:sticky;top:0;z-index:9999;background:#0e0e0e;border-bottom:1px solid rgba(255,255,255,.07)}
+    .nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:var(--navH)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--brand),#e74c3c);display:grid;place-items:center;box-shadow:var(--shadow)}
+    .brand strong{font-family:"Playfair Display",serif;font-size:22px;letter-spacing:.5px}
+    .menu{display:flex;gap:22px;align-items:center}
+    .menu a{color:var(--muted);font-weight:500}
+    .menu a.active,.menu a:hover{color:#fff}
+    .hamburger{display:none;align-items:center;gap:8px;font-weight:600;font-size:15px;background:var(--brand);border:1px solid #d24c3b;width:auto;height:40px;border-radius:10px;color:#fff;padding:0 14px}
+
+    /* Hero */
+    .hero{position:relative;min-height:86vh;display:grid;place-items:center;isolation:isolate}
+    .hero::before{
+      content:"";position:absolute;inset:0;background:
+      linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.75)),
+      url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;z-index:-2
+    }
+    .hero .inner{text-align:center;max-width:950px;padding:60px 20px}
+    .hero .title{font-size:56px;line-height:1.1}
+    .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+    .feature{display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);padding:10px 14px;border-radius:12px}
+    .feature i{color:var(--brand-2)}
+
+    /* Menu */
+    .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 22px}
+    .tabs button{cursor:pointer}
+    .menu-grid{grid-template-columns:repeat(3,1fr)}
+    .dish{display:flex;flex-direction:column}
+    .dish img{height:190px;object-fit:cover;border-radius:0}
+    .dish .content{padding:16px}
+    .dish .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .price{font-weight:700;color:#fff}
+    .veg{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+    .veg-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+    .veg .veg-dot{background:#2ecc71}
+    .nonveg .veg-dot{background:#e74c3c}
+
+    /* About with photo collage */
+    .about{grid-template-columns:1.1fr 1fr}
+    .about .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+    .stat{flex:1;min-width:140px;background:#121212;border:1px solid var(--border);padding:16px;border-radius:12px;text-align:center}
+    .stat b{font-size:22px}
+    .collage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .collage img:first-child{grid-column:1/-1;height:220px;object-fit:cover}
+
+    /* Gallery */
+    .gallery-grid{grid-template-columns:repeat(4,1fr)}
+    .gallery-grid img{height:180px;object-fit:cover;cursor:pointer;border:1px solid var(--border)}
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:10000}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:90vw;max-height:80vh;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow)}
+
+    /* Testimonials with avatars */
+    .testimonial{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+    .stars{color:#ffcc00;margin-bottom:6px}
+    .t-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+    .avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--border)}
+    .t-slider{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+    /* Reservation */
+    .form{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .form .full{grid-column:1/-1}
+    .input{display:flex;flex-direction:column;gap:8px}
+    .input input,.input select,.input textarea{
+      background:#111;border:1px solid var(--border);padding:12px 14px;border-radius:10px;color:#fff;outline:none
+    }
+    .notice{font-size:13px;color:var(--muted)}
+
+    /* Contact + Map + photo */
+    .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .contact-card{background:var(--card);border:1px solid var(--border);padding:18px;border-radius:12px}
+    iframe{width:100%;min-height:320px;border:0;border-radius:12px}
+    .contact-photo img{height:150px;object-fit:cover;border:1px solid var(--border)}
+
+    /* Footer */
+    footer{background:#0c0c0c;border-top:1px solid var(--border);padding:40px 0 20px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+    .copy{margin-top:20px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:14px}
+
+    /* Back to top */
+    #toTop{position:fixed;right:16px;bottom:16px;opacity:0;pointer-events:none;transition:.2s}
+    #toTop.show{opacity:1;pointer-events:auto}
+
+    /* Responsive tweaks */
+    @media (max-width: 1200px){
+      .menu-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width: 900px){
+      .hamburger{display:inline-flex}
+      .menu{display:none;position:fixed;top:calc(var(--navH) + env(safe-area-inset-top));left:16px;right:16px;background:#101010;border:1px solid var(--border);border-radius:12px;flex-direction:column;padding:14px;box-shadow:var(--shadow)}
+      .menu.open{display:flex}
+      .menu a{padding:10px 8px}
+    }
+    @media (max-width: 768px){
+      .section{padding:64px 0}
+      .hero .title{font-size:40px}
+      .about{grid-template-columns:1fr}
+      .contact-wrap{grid-template-columns:1fr}
+      .form{grid-template-columns:1fr}
+      .menu-grid{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+      .t-slider{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container wrap">
+      <div>
+        <i class="fa-solid fa-phone"></i> +91 98765 43210
+        <span style="margin:0 10px">|</span>
+        <i class="fa-solid fa-location-dot"></i> 12 Food Street, New Delhi
+      </div>
+      <div class="social">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="container wrap">
+      <a href="#home" class="brand">
+        <span class="logo" aria-hidden="true"><i class="fa-solid fa-pepper-hot"></i></span>
+        <strong>Zaika Bistro</strong>
+        <span class="badge">Authentic Indian</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-controls="menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i> <span>Menu</span>
+      </button>
+      <div class="menu" id="menu">
+        <a href="#home" class="active">Home</a>
+        <a href="#menu-section">Menu</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#reservation">Reservation</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.swiggy.com/" target="_blank" class="pill"><i class="fa-solid fa-bag-shopping"></i> Order Online</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="home" class="hero" role="banner" aria-label="Hero">
+    <div class="inner">
+      <span class="badge">New Seasonal Menu • Mon–Sun 11:00 AM – 11:00 PM</span>
+      <h1 class="title">Swaad ka Asli Zaika – Fresh, Bold & Authentic</h1>
+      <p class="subtitle">From tandoor to your table. Chef-crafted Indian flavors with the freshest ingredients.</p>
+      <div class="cta">
+        <a href="#reservation" class="btn"><i class="fa-solid fa-calendar-check"></i> Book a Table</a>
+        <a href="#menu-section" class="btn alt"><i class="fa-solid fa-utensils"></i> Explore Menu</a>
+        <a href="https://wa.me/919876543210?text=Hi%20Zaika%20Bistro,%20I%20want%20to%20order%20food." target="_blank" class="btn" style="background:#25D366"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+      </div>
+      <div class="features container">
+        <div class="feature"><i class="fa-solid fa-seedling"></i> 100% Fresh Ingredients</div>
+        <div class="feature"><i class="fa-solid fa-truck-fast"></i> Delivery & Takeaway</div>
+        <div class="feature"><i class="fa-solid fa-champagne-glasses"></i> Family Friendly Ambience</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu -->
+  <section id="menu-section" class="section">
+    <div class="container">
+      <h2 class="title">Our Menu</h2>
+      <p class="subtitle">Handpicked favorites. Pure zaika in every bite.</p>
+
+      <div class="tabs">
+        <button class="pill" data-filter="all">All</button>
+        <button class="pill" data-filter="starters">Starters</button>
+        <button class="pill" data-filter="mains">Mains</button>
+        <button class="pill" data-filter="breads">Breads & Rice</button>
+        <button class="pill" data-filter="desserts">Desserts</button>
+        <button class="pill" data-filter="beverages">Beverages</button>
+      </div>
+
+      <div class="grid menu-grid" id="menuGrid" aria-live="polite">
+        <!-- Starters -->
+        <article class="card dish" data-cat="starters">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1604908554027-342f50babc59?q=80&w=1200&auto=format&fit=crop" alt="Paneer Tikka"/>
+          <div class="content">
+            <div class="row"><h3>Paneer Tikka</h3><span class="price">₹299</span></div>
+            <div class="row"><span class="veg"><span class="veg-dot"></span> Veg</span><span class="badge">Char-grilled</span></div>
+          </div>
+        </article>
+
+        <article class="card dish" data-cat="starters">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?q=80&w=1200&auto=format&fit=crop" alt="Chicken Malai Tikka"/>
+          <div class="content">
+            <div class="row"><h3>Chicken Malai Tikka</h3><span class="price">₹349</span></div>
+            <div class="row"><span class="veg nonveg"><span class="veg-dot"></span> Non-Veg</span><span class="badge">Creamy</span></div>
+          </div>
+        </article>
+
+        <article class="card dish" data-cat="starters">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1625944527553-8a6e7619af1e?q=80&w=1200&auto=format&fit=crop" alt="Hara Bhara Kebab"/>
+          <div class="content">
+            <div class="row"><h3>Hara Bhara Kebab</h3><span class="price">₹259</span></div>
+            <div class="row"><span class="veg"><span class="veg-dot"></span> Veg</span><span class="badge">Crispy</span></div>
+          </div>
+        </article>
+
+        <!-- Mains -->
+        <article class="card dish" data-cat="mains">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1625945846150-ef17fba2b34b?q=80&w=1200&auto=format&fit=crop" alt="Butter Chicken"/>
+          <div class="content">
+            <div class="row"><h3>Butter Chicken</h3><span class="price">₹399</span></div>
+            <div class="row"><span class="veg nonveg"><span class="veg-dot"></span> Non-Veg</span><span class="badge">Best Seller</span></div>
+          </div>
+        </article>
+
+        <article class="card dish" data-cat="mains">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1628294896516-52cdea3c9c88?q=80&w=1200&auto=format&fit=crop" alt="Dal Makhani"/>
+          <div class="content">
+            <div class="row"><h3>Dal Makhani</h3><span class="price">₹299</span></div>
+            <div class="row"><span class="veg"><span class="veg-dot"></span> Veg</span><span class="badge">Slow-cooked</span></div>
+          </div>
+        </article>
+
+        <article class="card dish" data-cat="mains">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1544025160-8f3ae1f7f54a?q=80&w=1200&auto=format&fit=crop" alt="Rogan Josh"/>
+          <div class="content">
+            <div class="row"><h3>Rogan Josh</h3><span class="price">₹429</span></div>
+            <div class="row"><span class="veg nonveg"><span class="veg-dot"></span> Non-Veg</span><span class="badge">Kashmiri</span></div>
+          </div>
+        </article>
+
+        <!-- Breads & Rice -->
+        <article class="card dish" data-cat="breads">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1625944527553-8a6e7619af1e?q=80&w=1200&auto=format&fit=crop" alt="Garlic Butter Naan"/>
+          <div class="content">
+            <div class="row"><h3>Garlic Butter Naan</h3><span class="price">₹89</span></div>
+            <div class="row"><span class="veg"><span class="veg-dot"></span> Veg</span><span class="badge">Tandoor</span></div>
+          </div>
+        </article>
+
+        <article class="card dish" data-cat="breads">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=1200&auto=format&fit=crop" alt="Veg Biryani"/>
+          <div class="content">
+            <div class="row"><h3>Veg Biryani</h3><span class="price">₹279</span></div>
+            <div class="row"><span class="veg"><span class="veg-dot"></span> Veg</span><span class="badge">Aromatic</span></div>
+          </div>
+        </article>
+
+        <!-- Desserts -->
+        <article class="card dish" data-cat="desserts">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1601312378427-8224b1a076c7?q=80&w=1200&auto=format&fit=crop" alt="Gulab Jamun"/>
+          <div class="content">
+            <div class="row"><h3>Gulab Jamun</h3><span class="price">₹129</span></div>
+            <div class="row"><span class="veg"><span class="veg-dot"></span> Veg</span><span class="badge">Classic</span></div>
+          </div>
+        </article>
+
+        <article class="card dish" data-cat="desserts">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1571875257727-256c2773b0d1?q=80&w=1200&auto=format&fit=crop" alt="Rasmalai"/>
+          <div class="content">
+            <div class="row"><h3>Rasmalai</h3><span class="price">₹149</span></div>
+            <div class="row"><span class="veg"><span class="veg-dot"></span> Veg</span><span class="badge">Chef Special</span></div>
+          </div>
+        </article>
+
+        <!-- Beverages -->
+        <article class="card dish" data-cat="beverages">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=1200&auto=format&fit=crop" alt="Masala Chai"/>
+          <div class="content">
+            <div class="row"><h3>Masala Chai</h3><span class="price">₹79</span></div>
+            <div class="row"><span class="veg"><span class="veg-dot"></span> Veg</span><span class="badge">Hot</span></div>
+          </div>
+        </article>
+
+        <article class="card dish" data-cat="beverages">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1556679343-c7306c3469e9?q=80&w=1200&auto=format&fit=crop" alt="Sweet Lassi"/>
+          <div class="content">
+            <div class="row"><h3>Sweet Lassi</h3><span class="price">₹99</span></div>
+            <div class="row"><span class="veg"><span class="veg-dot"></span> Veg</span><span class="badge">Chilled</span></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="notice">All prices in INR. Taxes as applicable. Have allergies? Please inform our staff.</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="grid about">
+        <div>
+          <h2 class="title">Our Story</h2>
+          <p class="subtitle">Zaika Bistro me hum har dish ko pyaar se banate hain – ghar jaisa swaad, restaurant jaisi presentation!</p>
+          <p>Established in 2015, we bring regional Indian flavours with a contemporary twist. From slow-cooked gravies to tandoor-fresh breads, every bite celebrates India’s culinary heritage.</p>
+          <div class="stats">
+            <div class="stat"><b>1500+</b><div>Happy Reviews</div></div>
+            <div class="stat"><b>100%</b><div>Fresh Produce</div></div>
+            <div class="stat"><b>25+</b><div>Signature Dishes</div></div>
+          </div>
+          <div style="margin-top:14px">
+            <span class="badge"><i class="fa-solid fa-award"></i> Zomato Recommended</span>
+            <span class="badge"><i class="fa-solid fa-star"></i> 4.6/5 Rating</span>
+          </div>
+        </div>
+        <div class="card" style="padding:14px">
+          <div class="collage">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?q=80&w=1200&auto=format&fit=crop" alt="Restaurant interior"/>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1601050690597-9b5ba1b51c5c?q=80&w=800&auto=format&fit=crop" alt="Warm ambience"/>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=800&auto=format&fit=crop" alt="Indian thali"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2 class="title">Gallery</h2>
+      <p class="subtitle">A peek into our flavors and ambience.</p>
+      <div class="grid gallery-grid" id="galleryGrid">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" alt="Tandoori platter"/>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1601050690597-9b5ba1b51c5c?q=80&w=800&auto=format&fit=crop" alt="Restaurant ambience"/>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=800&auto=format&fit=crop" alt="Indian thali"/>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1544025160-8f3ae1f7f54a?q=80&w=800&auto=format&fit=crop" alt="Curry bowl"/>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1625944527553-8a6e7619af1e?q=80&w=800&auto=format&fit=crop" alt="Naan bread"/>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=800&auto=format&fit=crop" alt="Biryani"/>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1601312378427-8224b1a076c7?q=80&w=800&auto=format&fit=crop" alt="Dessert"/>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1556679343-c7306c3469e9?q=80&w=800&auto=format&fit=crop" alt="Lassi glass"/>
+        <!-- extra photos -->
+        <img loading="lazy" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop" alt="Dining setup"/>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1526312426976-593c2b999c43?q=80&w=800&auto=format&fit=crop" alt="Chef at work"/>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1533777324565-a040eb52fac1?q=80&w=800&auto=format&fit=crop" alt="Spices"/>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=800&auto=format&fit=crop" alt="Salad"/>
+      </div>
+    </div>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+      <img src="" alt="Expanded gallery image"/>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <h2 class="title">What Our Guests Say</h2>
+      <p class="subtitle">Real reviews from real foodies.</p>
+      <div class="t-slider" id="tSlider">
+        <div class="testimonial">
+          <div class="t-head">
+            <img class="avatar" loading="lazy" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt="Ananya" />
+            <div><div class="stars">★★★★★</div><div class="notice">Ananya</div></div>
+          </div>
+          <p>Butter chicken was heavenly and naan was super soft. Service is quick!</p>
+        </div>
+        <div class="testimonial">
+          <div class="t-head">
+            <img class="avatar" loading="lazy" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop" alt="Rohan" />
+            <div><div class="stars">★★★★★</div><div class="notice">Rohan</div></div>
+          </div>
+          <p>Perfect family place. Loved the ambience and the hygiene standards.</p>
+        </div>
+        <div class="testimonial">
+          <div class="t-head">
+            <img class="avatar" loading="lazy" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format&fit=crop" alt="Meera" />
+            <div><div class="stars">★★★★☆</div><div class="notice">Meera</div></div>
+          </div>
+          <p>Paneer tikka is a must-try. Great value for money.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation -->
+  <section id="reservation" class="section">
+    <div class="container">
+      <h2 class="title">Book a Table</h2>
+      <p class="subtitle">Reserve your spot in just a few clicks.</p>
+      <form class="form card" id="resForm" style="padding:18px" novalidate>
+        <div class="input">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="e.g., Rahul Kumar" required/>
+        </div>
+        <div class="input">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" required/>
+        </div>
+        <div class="input">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="input">
+          <label for="people">Guests</label>
+          <select id="people" name="people">
+            <option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8+</option>
+          </select>
+        </div>
+        <div class="input">
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required/>
+        </div>
+        <div class="input">
+          <label for="time">Time</label>
+          <input id="time" name="time" type="time" required/>
+        </div>
+        <div class="input full">
+          <label for="message">Notes (optional)</label>
+          <textarea id="message" name="message" rows="3" placeholder="Allergy, special request, occasion..."></textarea>
+        </div>
+        <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="btn"><i class="fa-solid fa-calendar-check"></i> Confirm Reservation</button>
+          <a id="waLink" class="btn" style="background:#25D366" target="_blank"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</a>
+          <span class="notice">We’ll call/text to confirm your booking.</span>
+        </div>
+      </form>
+      <div id="toast" class="pill" style="display:none;margin-top:12px;background:rgba(46, 204, 113,.15);color:#a6f3c3;border-color:rgba(46, 204, 113,.35)">
+        <i class="fa-solid fa-circle-check" style="color:var(--success)"></i> Reservation request submitted!
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Hours -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="title">Find Us</h2>
+      <p class="subtitle">Drop by, say hello or order online.</p>
+      <div class="contact-wrap">
+        <div class="contact-card">
+          <h3><i class="fa-solid fa-location-dot"></i> Address</h3>
+          <p>Zaika Bistro, 12 Food Street, Connaught Place, New Delhi 110001</p>
+          <div class="contact-photo" style="margin:12px 0">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1488805990569-3c9e1d76d51c?q=80&w=1200&auto=format&fit=crop" alt="Front facade of the restaurant">
+          </div>
+          <h3><i class="fa-solid fa-phone"></i> Phone</h3>
+          <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+          <h3><i class="fa-solid fa-envelope"></i> Email</h3>
+          <p><a href="mailto:hello@zaikabistro.com">hello@zaikabistro.com</a></p>
+          <h3><i class="fa-solid fa-clock"></i> Hours</h3>
+          <div class="hours" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+            <div class="row" style="display:flex;justify-content:space-between;border-bottom:1px dashed #2a2a2a;padding:6px 0;color:#ddd"><span>Mon–Fri</span><span>11:00 AM – 11:00 PM</span></div>
+            <div class="row" style="display:flex;justify-content:space-between;border-bottom:1px dashed #2a2a2a;padding:6px 0;color:#ddd"><span>Sat–Sun</span><span>11:00 AM – 11:30 PM</span></div>
